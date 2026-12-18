@@ -211,14 +211,14 @@ Create one Grafana alert rule:
 ## Solution Guide, URLs & Verification Evidence
 
 ### 1. Container Images & Registry
-- **Backend Image:** `localhost:5000/food-ordering-backend:1.0.0` (built from [backend/Dockerfile](./backend/Dockerfile), multi-stage `maven:3.9.9-eclipse-temurin-17-alpine` → `eclipse-temurin:17-jre-alpine`)
-- **Frontend Image:** `localhost:5000/food-ordering-frontend:1.0.0` (built from [frontend/Dockerfile](./frontend/Dockerfile), multi-stage `node:20-alpine` → `nginx:1.27-alpine`)
+- **Backend Image:** `akshat0481/food-ordering-backend:1.0.0` (https://hub.docker.com/r/akshat0481/food-ordering-backend) — built from [backend/Dockerfile](./backend/Dockerfile), multi-stage `maven:3.9.9-eclipse-temurin-17-alpine` → `eclipse-temurin:17-jre-alpine`
+- **Frontend Image:** `akshat0481/food-ordering-frontend:1.0.0` (https://hub.docker.com/r/akshat0481/food-ordering-frontend) — built from [frontend/Dockerfile](./frontend/Dockerfile), multi-stage `node:20-alpine` → `nginx:1.27-alpine`
 
 ```bash
-docker build -t localhost:5000/food-ordering-backend:1.0.0 ./backend
-docker build -t localhost:5000/food-ordering-frontend:1.0.0 ./frontend
-docker push localhost:5000/food-ordering-backend:1.0.0
-docker push localhost:5000/food-ordering-frontend:1.0.0
+docker build -t akshat0481/food-ordering-backend:1.0.0 ./backend
+docker build -t akshat0481/food-ordering-frontend:1.0.0 ./frontend
+docker push akshat0481/food-ordering-backend:1.0.0
+docker push akshat0481/food-ordering-frontend:1.0.0
 ```
 
 ### 2. Kubernetes Deployment & Verification (Q1)
